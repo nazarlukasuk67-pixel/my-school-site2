@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>М'якотівський ліцей | Офіційний сайт</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #ffffff;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        :root {
+            --bg-dark: #0a2b2e;
+            --primary: #1e4a5f;
+            --primary-dark: #0f3b48;
+            --accent: #d98e46;
+            --accent-light: #f5b87a;
+            --gray-light: #f8f9fa;
+            --gray-border: #eef2f4;
+            --text-muted: #5b6e7c;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.05);
+            --transition: all 0.25s ease;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--gray-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--bg-dark) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo i {
+            background: none;
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: var(--transition);
+            color: var(--primary);
+            font-family: inherit;
+        }
+
+        .nav-btn i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--gray-light);
+            color: var(--accent);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Сторінки */
+        .page {
+            display: none;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero секція головної */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+            padding: 48px 0 32px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gray-light);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: linear-gradient(145deg, #eef3f6, #e2eaef);
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 24px;
+        }
+
+        /* Коротка інформація на головній */
+        .short-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .info-card {
+            background: var(--gray-light);
+            border-radius: 24px;
+            padding: 24px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .info-card:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-4px);
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3 i {
+            color: var(--accent);
+        }
+
+        /* Сторінка "Про ліцей" */
+        .about-hero {
+            background: linear-gradient(135deg, var(--gray-light) 0%, #ffffff 100%);
+            border-radius: 32px;
+            padding: 48px;
+            margin: 32px 0;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .about-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-border);
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-card h2 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-card h2 i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .facts-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .facts-list li {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--gray-border);
+        }
+
+        .facts-list i {
+            color: var(--accent);
+            width: 28px;
+            font-size: 1.1rem;
+        }
+
+        /* Розклад */
+        .section-header {
+            margin: 32px 0 24px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .class-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .class-chip {
+            background: white;
+            border: 1px solid var(--gray-border);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--primary);
+        }
+
+        .class-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .timetable-card {
+            background: var(--gray-light);
+            border-radius: 28px;
+            padding: 8px;
+            overflow-x: auto;
+        }
+
+        .timetable-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .timetable-table th {
+            background: white;
+            padding: 14px 8px;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 2px solid var(--gray-border);
+        }
+
+        .timetable-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .weekday-cell {
+            font-weight: 700;
+            background: white;
+        }
+
+        /* Вчителі */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+        }
+
+        .teacher-item {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid var(--gray-border);
+            transition: var(--transition);
+        }
+
+        .teacher-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-light);
+        }
+
+        .teacher-icon-large {
+            font-size: 2.8rem;
+            background: var(--gray-light);
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+        }
+
+        .teacher-details h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .director-text {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .teacher-subject {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        footer {
+            background: var(--gray-light);
+            margin-top: 64px;
+            padding: 32px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 800px) {
+            .container { padding: 0 20px; }
+            .hero { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { margin: 0 auto 24px; }
+            .about-hero { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <i class="fas fa-tree"></i> М'якотівський ліцей
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn" data-page="home"><i class="fas fa-home"></i> Головна</button>
+            <button class="nav-btn" data-page="about"><i class="fas fa-info-circle"></i> Про ліцей</button>
+            <button class="nav-btn" data-page="timetable"><i class="fas fa-calendar-alt"></i> Розклад</button>
+            <button class="nav-btn" data-page="teachers"><i class="fas fa-chalkboard-user"></i> Вчителі</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ГОЛОВНА СТОРІНКА (без кнопки "Дізнатися більше") -->
+    <div id="homePage" class="page active-page">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fas fa-graduation-cap"></i> Сучасна освіта в громаді</span>
+                    <h1>М'якотівський ліцей<br>Плужненської громади</h1>
+                    <p>Якісна освіта, традиції та інновації для розвитку кожного учня.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="https://placehold.co/500x320/DFE9ED/1E4A5F?text=М'якотівський+ліцей" alt="Ліцей">
+                </div>
+            </div>
+
+            <!-- Коротка інформація на головній -->
+            <div class="short-info">
+                <div class="info-card">
+                    <h3><i class="fas fa-school"></i> Сучасний освітній простір</h3>
+                    <p>Поєднання традиційних методик з інноваційними технологіями для всебічного розвитку учнів.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-users"></i> 1–11 класи</h3>
+                    <p>Початкова, базова та профільна старша школа в єдиному закладі.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-heart"></i> Центр громади</h3>
+                    <p>Місце формування активних громадян, збереження традицій та культурного розвитку.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТОРІНКА "ПРО ЛІЦЕЙ" (розширена інформація) -->
+    <div id="aboutPage" class="page">
+        <div class="container">
+            <div class="about-hero">
+                <h1>М'якотівський ліцей</h1>
+                <p style="font-size: 1.1rem; color: var(--text-muted);">Плужненської сільської ради, Хмельницька область</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h2><i class="fas fa-graduation-cap"></i> Загальний опис</h2>
+                    <p>М'якотівський ліцей — сучасний заклад загальної середньої освіти, який забезпечує навчання учнів від початкових до старших класів. Ліцей є важливим освітнім центром села М'якоти та відіграє значну роль у розвитку молодого покоління.</p>
+                    <p>У закладі створені умови для здобуття якісної освіти, розвитку творчих здібностей учнів, формування життєвих цінностей і навичок. Навчальний процес поєднує традиційні методи з сучасними освітніми технологіями.</p>
+                </div>
+
+                <div class="about-card">
+                    <h2><i class="fas fa-landmark"></i> Історія ліцею</h2>
+                    <p>Заклад існує вже тривалий час як сільська загальноосвітня школа. У 2020 році школу офіційно реорганізували в ліцей. Це частина загальної реформи освіти в Україні, коли школи І–ІІІ ступенів отримували новий статус.</p>
+                    <p>Після реформи ліцей отримав більше можливостей для розвитку профільного навчання та модернізації освітнього процесу.</p>
+                </div>
+
+                <div class="about-card">
+                    <h2><i class="fas fa-star-of-life"></i> Цікаві факти</h2>
+                    <ul class="facts-list">
+                        <li><i class="fas fa-layer-group"></i> Об'єднує початкову, середню та старшу школу</li>
+                        <li><i class="fas fa-map-pin"></i> Центр освіти для дітей села М'якоти та навколишніх населених пунктів</li>
+                        <li><i class="fas fa-theater-masks"></i> Осередок культурного життя громади</li>
+                        <li><i class="fas fa-chart-line"></i> Розвиток профільного навчання після реформи 2020 року</li>
+                        <li><i class="fas fa-hand-sparkles"></i> Місце формування майбутніх фахівців та активних громадян</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h2><i class="fas fa-hand-holding-heart"></i> Роль у громаді</h2>
+                    <p>М'якотівський ліцей — це не просто школа, а місце, де:</p>
+                    <ul class="facts-list" style="margin-top: 8px;">
+                        <li><i class="fas fa-user-graduate"></i> формуються майбутні фахівці</li>
+                        <li><i class="fas fa-users-viewfinder"></i> виховуються активні громадяни</li>
+                        <li><i class="fas fa-dove"></i> зберігаються традиції та культура рідного краю</li>
+                    </ul>
+                    <p style="margin-top: 16px;">Як і багато сільських шкіл, він є не лише місцем навчання, а й осередком культурного життя громади.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТОРІНКА РОЗКЛАДУ -->
+    <div id="timetablePage" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-week"></i> Розклад занять</h2>
+            </div>
+            <div class="class-buttons" id="classButtonsList"></div>
+            <div class="timetable-card" id="timetableView">
+                <p style="text-align: center; padding: 48px;">Оберіть клас для перегляду розкладу</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТОРІНКА ВЧИТЕЛІВ -->
+    <div id="teachersPage" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-chalkboard-user"></i> Наші педагоги</h2>
+            </div>
+            <div id="teachersContainer" class="teachers-grid"></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>М'якотівський ліцей Плужненської сільської ради | Хмельницька область</p>
+        <p style="margin-top: 8px;"><i class="fas fa-heart" style="color: var(--accent);"></i> Джерело знань та традицій</p>
+    </div>
+</footer>
+
+<script>
+    // ========== ДАНІ РОЗКЛАДУ ==========
+    const scheduleLibrary = {};
+
+    // 5 клас
+    scheduleLibrary['5'] = {
+        days: ['ПОНЕДІЛОК', 'ВІВТОРОК', 'СЕРЕДА', 'ЧЕТВЕР', 'П’ЯТНИЦЯ'],
+        data: {
+            'ПОНЕДІЛОК': ['Літ. читання', 'Письмо', 'Математика', 'Образотв. мист.', '—', '—', '—'],
+            'ВІВТОРОК': ['Літ. читання', 'Письмо', 'Математика', 'Англ. мова', 'Фізра', '—', '—'],
+            'СЕРЕДА': ['Читання', 'Письмо', 'Математика', 'ЯДС', '—', '—', '—'],
+            'ЧЕТВЕР': ['ЯДС', 'Математика', 'Музика', 'Дизайн', 'Фізра', '—', '—'],
+            'П’ЯТНИЦЯ': ['Читання', 'Письмо', 'Математика', 'Англ. мова', 'Фізра', '—', '—']
+        }
+    };
+
+    const upperData = {
+        '6': {
+            'ПОНЕДІЛОК': ['Математика', 'Англ. мова', 'Географія', 'Укр. мова', 'Фізра', 'Укр. літ', 'Етика'],
+            'ВІВТОРОК': ['Географія', 'Інформатика', 'Зарубіжна літ', 'Математика', 'Укр. мова', 'Історія', 'Фізра'],
+            'СЕРЕДА': ['Математика', 'Англ. мова', 'Пізнаємо природу', 'Укр. літ', 'Музика', 'Історія', '—'],
+            'ЧЕТВЕР': ['Математика', 'Укр. мова', 'Фізра', 'Природа', 'Англ. мова', 'Осн. здоров’я', '—'],
+            'П’ЯТНИЦЯ': ['Англ. мова', 'Математика', 'Укр. мова', 'Укр. літ', 'Трудове', 'Трудове', '—']
+        },
+        '7': {
+            'ПОНЕДІЛОК': ['Англ. мова', 'Алгебра', 'Мистецтво', 'Укр. мова', 'Географія', 'Укр. літ', 'Біологія'],
+            'ВІВТОРОК': ['Геометрія', 'Хімія', 'Географія', 'Укр. мова', 'Зарубіжна', 'Фізика', 'Музика'],
+            'СЕРЕДА': ['Алгебра', 'Інформатика', 'Англ. мова', 'Історія', 'Трудове', 'Фізра', '—'],
+            'ЧЕТВЕР': ['Англ. мова', 'Геометрія', 'Хімія', 'Історія', 'Осн. здор.', 'Інформатика', '—'],
+            'П’ЯТНИЦЯ': ['Укр. мова', 'Алгебра', 'Укр. літ', 'Фізика', 'Біологія', 'Фізра', '—']
+        },
+        '8': {
+            'ПОНЕДІЛОК': ['Укр. мова', 'Історія', 'Алгебра', 'Географія', 'Фізика', 'Осн. здор.', 'Англ. мова'],
+            'ВІВТОРОК': ['Хімія', 'Геометрія', 'Укр. мова', 'Географія', 'Осн. здор.', 'Інформатика', 'Фізра'],
+            'СЕРЕДА': ['Зарубіжна', 'Укр. мова', 'Історія', 'Алгебра', 'Фізкультура', 'Біологія', '—'],
+            'ЧЕТВЕР': ['Мистецтво', 'Укр. мова', 'Геометрія', 'Фізра', 'Історія', 'Трудове', '—'],
+            'П’ЯТНИЦЯ': ['Інформатика', 'Алгебра', 'Історія', 'Англ. мова', 'Фізра', 'Укр. літ', '—']
+        },
+        '9': {
+            'ПОНЕДІЛОК': ['Інформатика', 'Алгебра', 'Історія', 'Фізра', 'Англ. мова', 'Фізика', 'Інформатика'],
+            'ВІВТОРОК': ['Зарубіжна', 'Історія', 'Біологія', 'Хімія', 'Укр. літ', 'Англ. мова', 'Правознавство'],
+            'СЕРЕДА': ['Інформатика', 'Трудове', 'Укр. мова', 'Математика', 'Хімія', 'Історія', '—'],
+            'ЧЕТВЕР': ['Хімія', 'Мистецтво', 'Зарубіжна', 'Укр. літ', 'Геометрія', 'Осн. здор.', '—'],
+            'П’ЯТНИЦЯ': ['Зарубіжна', 'Укр. мова', 'Осн. здор.', 'Фізра', 'Біологія', 'Інформатика', '—']
+        },
+        '10': {
+            'ПОНЕДІЛОК': ['Укр. мова', 'Географія', 'Захист', 'Фізика', 'Історія', 'Англ. мова', 'Фізра'],
+            'ВІВТОРОК': ['Інформатика', 'Укр. мова', 'Укр. літ', 'Географія', 'Історія', 'Інформатика', '—'],
+            'СЕРЕДА': ['Укр. літ', 'Історія', 'Географія', 'Фізика', 'Фізра', '—', '—'],
+            'ЧЕТВЕР': ['Алгебра', 'Англ. мова', 'Укр. літ', 'Фізра', 'Захист', '—', '—'],
+            'П’ЯТНИЦЯ': ['Інформатика', 'Історія', 'Розвиток', 'Право', 'Фізра', '—', '—']
+        },
+        '11': {
+            'ПОНЕДІЛОК': ['Географія', 'Інформатика', 'Історія', 'Укр. мова', 'Укр. літ', 'Трудове', 'Фізика'],
+            'ВІВТОРОК': ['Англ. мова', 'Біологія', 'Хімія', 'Мистецтво', 'Географія', 'Фізра', 'Астрономія'],
+            'СЕРЕДА': ['Захист', 'Англ. мова', 'Фізика', 'Укр. мова', 'Трудове', 'Фізра', '—'],
+            'ЧЕТВЕР': ['Укр. мова', 'Історія', 'Всесвітня', 'Біологія', 'Хімія', 'Фізика', '—'],
+            'П’ЯТНИЦЯ': ['Зарубіжна', 'Укр. літ', 'Математика', 'Укр. літ', 'Англ. мова', '—', '—']
+        }
+    };
+    for (let g = 6; g <= 11; g++) {
+        scheduleLibrary[String(g)] = {
+            days: ['ПОНЕДІЛОК', 'ВІВТОРОК', 'СЕРЕДА', 'ЧЕТВЕР', 'П’ЯТНИЦЯ'],
+            data: upperData[String(g)]
+        };
+    }
+
+    function renderTimetable(grade) {
+        const source = scheduleLibrary[grade];
+        if (!source) return '<p style="padding:20px;text-align:center">Немає даних</p>';
+        let html = '<table class="timetable-table"><thead><tr><th>День</th>';
+        for(let i=1;i<=7;i++) html += `<th>${i}</th>`;
+        html += '</tr></thead><tbody>';
+        for(let day of source.days) {
+            const lessons = source.data[day] || [];
+            html += `<tr><td class="weekday-cell">${day}</td>`;
+            for(let i=0;i<7;i++) {
+                html += `<td>${lessons[i] || '—'}</td>`;
+            }
+            html += '</tr>';
+        }
+        html += '</tbody></table>';
+        return html;
+    }
+
+    // ========== ДАНІ ВЧИТЕЛІВ ==========
+    const staffList = [
+        { name: "С. Миколаївна", position: "Директорка", isDirector: true, emoji: "👩‍💼", subject: "" },
+        { name: "Л. Антонівна", position: "Ректорка / Географія", isDirector: true, emoji: "🌍", subject: "Географія" },
+        { name: "В. Борисович", position: "Вчитель", emoji: "📖", subject: "Укр. мова, літ, зарубіжна" },
+        { name: "Н. Іванівна", position: "Вчителька", emoji: "⚽", subject: "Фізкультура, Захист Вітчизни" },
+        { name: "В. Іванівна", position: "Вчителька", emoji: "🏛️", subject: "Історія, Всесвітня, Громад. освіта" },
+        { name: "Л. Миколаївна", position: "Вчителька", emoji: "🧬", subject: "Біологія" },
+        { name: "Р. Іванівна", position: "Вчителька", emoji: "🎨", subject: "Мистецтво" },
+        { name: "П. Миколайович", position: "Вчитель", emoji: "💻", subject: "Інформатика" },
+        { name: "Н. Іванівна", position: "Вчителька", emoji: "🧪", subject: "Хімія" },
+        { name: "І. Вікторівна", position: "Вчителька", emoji: "📐", subject: "Алгебра, Геометрія, Фізика" },
+        { name: "В. Григорівна", position: "Вчителька", emoji: "🇬🇧", subject: "Англійська мова" },
+        { name: "Н. Михайлівна", position: "Вчителька", emoji: "🇩🇪", subject: "Німецька мова" }
+    ];
+
+    function buildTeachersUI() {
+        const container = document.getElementById('teachersContainer');
+        container.innerHTML = staffList.map(t => `
+            <div class="teacher-item">
+                <div class="teacher-icon-large">${t.emoji}</div>
+                <div class="teacher-details">
+                    <h4 class="${t.isDirector ? 'director-text' : ''}">${t.name}</h4>
+                    <div style="font-size:0.8rem; color:var(--text-muted)">${t.position}</div>
+                    ${t.subject ? `<div class="teacher-subject"><i class="fas fa-book-open"></i> ${t.subject}</div>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ========== НАВІГАЦІЯ ==========
+    const homeDiv = document.getElementById('homePage');
+    const aboutDiv = document.getElementById('aboutPage');
+    const timetableDiv = document.getElementById('timetablePage');
+    const teachersDiv = document.getElementById('teachersPage');
+
+    function setActivePage(pageId) {
+        homeDiv.classList.remove('active-page');
+        aboutDiv.classList.remove('active-page');
+        timetableDiv.classList.remove('active-page');
+        teachersDiv.classList.remove('active-page');
+        
+        if (pageId === 'home') homeDiv.classList.add('active-page');
+        if (pageId === 'about') aboutDiv.classList.add('active-page');
+        if (pageId === 'timetable') timetableDiv.classList.add('active-page');
+        if (pageId === 'teachers') teachersDiv.classList.add('active-page');
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            if(btn.getAttribute('data-page') === pageId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => setActivePage(btn.getAttribute('data-page')));
+    });
+
+    // Ініціалізація розкладу
+    const classContainer = document.getElementById('classButtonsList');
+    const gradesOrder = ['5','6','7','8','9','10','11'];
+    function initScheduleButtons() {
+        classContainer.innerHTML = '';
+        gradesOrder.forEach(g => {
+            const btn = document.createElement('button');
+            btn.textContent = `${g} клас`;
+            btn.classList.add('class-chip');
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.class-chip').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('timetableView').innerHTML = renderTimetable(g);
+            });
+            classContainer.appendChild(btn);
+        });
+        if(classContainer.firstChild) {
+            classContainer.firstChild.classList.add('active');
+            document.getElementById('timetableView').innerHTML = renderTimetable('5');
+        }
+    }
+    
+    initScheduleButtons();
+    buildTeachersUI();
+    setActivePage('home');
+</script>
+</body>
+</html>
